@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import approval_status, when %}
+{% block title %}Approvals{% endblock %}
+{% block body %}
+<h1>Pending approvals ({{ pending|length }})</h1>
+{% if pending %}
+<table>
+<tr><th>Created</th><th>Tool</th><th>Why</th><th>Total</th><th>Expires</th><th></th></tr>
+{% for a in pending %}
+<tr>
+  <td>{{ when(a.created_at) }}</td><td><code>{{ a.tool }}</code></td><td>{{ a.reason_rule }}</td>
+  <td class="num">{{ a.args.get("total", "") }}</td><td>{{ when(a.expires_at) }}</td>
+  <td><a href="/approvals/{{ a.id }}">Review {{ a.id }}</a></td>
+</tr>
+{% endfor %}
+</table>
+{% else %}<p class="muted">Nothing is waiting for a decision.</p>{% endif %}
+
+<h2>Recent decisions</h2>
+{% if recent %}
+<table>
+<tr><th>Created</th><th>Tool</th><th>Status</th><th>Decided by</th><th></th></tr>
+{% for a in recent %}
+<tr><td>{{ when(a.created_at) }}</td><td><code>{{ a.tool }}</code></td><td>{{ approval_status(a, now) }}</td>
+<td>{{ a.decided_by or "" }}</td><td><a href="/approvals/{{ a.id }}">Open</a></td></tr>
+{% endfor %}
+</table>
+{% else %}<p class="muted">None yet.</p>{% endif %}
+{% endblock %}

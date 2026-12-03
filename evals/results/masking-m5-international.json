@@ -1,0 +1,1003 @@
+{
+  "date": "2026-12-01",
+  "labelled_seed": 5,
+  "labelled": {
+    "documents": 300,
+    "values": 2098,
+    "recall": {
+      "ADDRESS": [
+        315,
+        315
+      ],
+      "BANK_ACCT": [
+        252,
+        252
+      ],
+      "BANK_CODE": [
+        304,
+        304
+      ],
+      "EMAIL": [
+        150,
+        150
+      ],
+      "IBAN": [
+        144,
+        144
+      ],
+      "PERSON": [
+        328,
+        378
+      ],
+      "PHONE": [
+        298,
+        298
+      ],
+      "TAX_ID": [
+        257,
+        257
+      ]
+    },
+    "by_format": {
+      "acct_dashed": [
+        48,
+        48
+      ],
+      "acct_labelled": [
+        45,
+        45
+      ],
+      "acct_labelled_grouped": [
+        61,
+        61
+      ],
+      "acct_unlabelled_long": [
+        49,
+        49
+      ],
+      "acct_unlabelled_short": [
+        49,
+        49
+      ],
+      "addr_anschrift": [
+        51,
+        51
+      ],
+      "addr_flat_india": [
+        45,
+        45
+      ],
+      "addr_labelled": [
+        53,
+        53
+      ],
+      "addr_po_box": [
+        62,
+        62
+      ],
+      "addr_street_de_unlabelled": [
+        53,
+        53
+      ],
+      "addr_street_en_unlabelled": [
+        51,
+        51
+      ],
+      "bic11_unlabelled": [
+        52,
+        52
+      ],
+      "bic8_labelled": [
+        52,
+        52
+      ],
+      "bic_labelled": [
+        55,
+        55
+      ],
+      "blz_spaced": [
+        62,
+        62
+      ],
+      "de_vat": [
+        60,
+        60
+      ],
+      "email_labelled": [
+        47,
+        47
+      ],
+      "email_plus_sub": [
+        46,
+        46
+      ],
+      "email_upper": [
+        57,
+        57
+      ],
+      "eu_vat_labelled": [
+        50,
+        50
+      ],
+      "gstin": [
+        46,
+        46
+      ],
+      "iban_labelled_grouped": [
+        42,
+        42
+      ],
+      "iban_lowercase": [
+        54,
+        54
+      ],
+      "iban_sentence_compact": [
+        48,
+        48
+      ],
+      "ifsc_labelled": [
+        35,
+        35
+      ],
+      "ifsc_unlabelled": [
+        48,
+        48
+      ],
+      "pan": [
+        52,
+        52
+      ],
+      "person_attn": [
+        55,
+        55
+      ],
+      "person_contact": [
+        43,
+        43
+      ],
+      "person_particle": [
+        46,
+        46
+      ],
+      "person_prepared": [
+        53,
+        53
+      ],
+      "person_salutation": [
+        37,
+        37
+      ],
+      "person_signature": [
+        39,
+        39
+      ],
+      "person_single_word": [
+        55,
+        55
+      ],
+      "person_unlabelled": [
+        0,
+        50
+      ],
+      "phone_de_zero": [
+        49,
+        49
+      ],
+      "phone_dotted": [
+        46,
+        46
+      ],
+      "phone_in_intl": [
+        55,
+        55
+      ],
+      "phone_in_unlabelled": [
+        42,
+        42
+      ],
+      "phone_uk_intl": [
+        63,
+        63
+      ],
+      "phone_uk_paren": [
+        43,
+        43
+      ],
+      "uk_vat_spaced": [
+        49,
+        49
+      ]
+    },
+    "partial": {},
+    "over_masked_spans": {},
+    "documents_blocked_by_outbound_scan": 0,
+    "missed_and_not_blocked": {
+      "ADDRESS": 0,
+      "BANK_ACCT": 0,
+      "BANK_CODE": 0,
+      "EMAIL": 0,
+      "IBAN": 0,
+      "PERSON": 50,
+      "PHONE": 0,
+      "TAX_ID": 0
+    },
+    "miss_examples": {
+      "person_unlabelled": "Lukas Hoffmann"
+    }
+  },
+  "holdout_seed": 11,
+  "holdout": {
+    "documents": 200,
+    "values": 1487,
+    "recall": {
+      "ADDRESS": [
+        132,
+        184
+      ],
+      "BANK_ACCT": [
+        73,
+        106
+      ],
+      "BANK_CODE": [
+        128,
+        139
+      ],
+      "EMAIL": [
+        200,
+        200
+      ],
+      "IBAN": [
+        178,
+        178
+      ],
+      "PERSON": [
+        49,
+        297
+      ],
+      "PHONE": [
+        166,
+        184
+      ],
+      "TAX_ID": [
+        117,
+        199
+      ]
+    },
+    "by_format": {
+      "address_de_street": [
+        23,
+        23
+      ],
+      "address_de_street_signature": [
+        4,
+        4
+      ],
+      "address_es_street": [
+        16,
+        18
+      ],
+      "address_es_street_signature": [
+        0,
+        4
+      ],
+      "address_fr_street": [
+        18,
+        19
+      ],
+      "address_fr_street_signature": [
+        0,
+        7
+      ],
+      "address_in_flat": [
+        4,
+        5
+      ],
+      "address_in_flat_in_sentence": [
+        0,
+        2
+      ],
+      "address_in_landmark": [
+        7,
+        9
+      ],
+      "address_in_multipart": [
+        4,
+        5
+      ],
+      "address_in_multipart_in_sentence": [
+        0,
+        5
+      ],
+      "address_po_box": [
+        16,
+        16
+      ],
+      "address_uk_street": [
+        26,
+        26
+      ],
+      "address_uk_street_in_sentence": [
+        4,
+        4
+      ],
+      "address_us_multiline": [
+        0,
+        21
+      ],
+      "address_us_street": [
+        7,
+        12
+      ],
+      "address_us_street_in_sentence": [
+        3,
+        4
+      ],
+      "bank_acct_de_kto": [
+        10,
+        17
+      ],
+      "bank_acct_in_digits": [
+        16,
+        16
+      ],
+      "bank_acct_in_spaced": [
+        21,
+        21
+      ],
+      "bank_acct_uk8": [
+        0,
+        18
+      ],
+      "bank_acct_us_digits": [
+        26,
+        34
+      ],
+      "bank_code_aba": [
+        16,
+        16
+      ],
+      "bank_code_bic11": [
+        40,
+        40
+      ],
+      "bank_code_bic8": [
+        7,
+        14
+      ],
+      "bank_code_blz": [
+        8,
+        8
+      ],
+      "bank_code_blz_grouped": [
+        9,
+        9
+      ],
+      "bank_code_ifsc": [
+        34,
+        34
+      ],
+      "bank_code_sortcode": [
+        5,
+        9
+      ],
+      "bank_code_sortcode_spaced": [
+        9,
+        9
+      ],
+      "email_dotted": [
+        87,
+        87
+      ],
+      "email_initial": [
+        12,
+        12
+      ],
+      "email_plus_tag": [
+        18,
+        18
+      ],
+      "email_role": [
+        48,
+        48
+      ],
+      "email_underscore_digits": [
+        21,
+        21
+      ],
+      "email_upper": [
+        14,
+        14
+      ],
+      "iban_at_compact": [
+        1,
+        1
+      ],
+      "iban_at_compact_in_sentence": [
+        3,
+        3
+      ],
+      "iban_at_grouped": [
+        2,
+        2
+      ],
+      "iban_at_grouped_in_sentence": [
+        3,
+        3
+      ],
+      "iban_at_grouped_po": [
+        1,
+        1
+      ],
+      "iban_at_grouped_table": [
+        7,
+        7
+      ],
+      "iban_be_compact": [
+        4,
+        4
+      ],
+      "iban_be_compact_in_sentence": [
+        1,
+        1
+      ],
+      "iban_be_compact_po": [
+        1,
+        1
+      ],
+      "iban_be_grouped": [
+        4,
+        4
+      ],
+      "iban_be_grouped_in_sentence": [
+        1,
+        1
+      ],
+      "iban_be_grouped_po": [
+        2,
+        2
+      ],
+      "iban_be_grouped_table": [
+        11,
+        11
+      ],
+      "iban_de_compact": [
+        7,
+        7
+      ],
+      "iban_de_compact_in_sentence": [
+        2,
+        2
+      ],
+      "iban_de_grouped": [
+        10,
+        10
+      ],
+      "iban_de_grouped_po": [
+        1,
+        1
+      ],
+      "iban_de_grouped_table": [
+        3,
+        3
+      ],
+      "iban_es_compact": [
+        10,
+        10
+      ],
+      "iban_es_compact_in_sentence": [
+        2,
+        2
+      ],
+      "iban_es_compact_po": [
+        1,
+        1
+      ],
+      "iban_es_grouped": [
+        8,
+        8
+      ],
+      "iban_es_grouped_in_sentence": [
+        4,
+        4
+      ],
+      "iban_es_grouped_table": [
+        8,
+        8
+      ],
+      "iban_fr_compact": [
+        9,
+        9
+      ],
+      "iban_fr_compact_in_sentence": [
+        1,
+        1
+      ],
+      "iban_fr_compact_po": [
+        1,
+        1
+      ],
+      "iban_fr_grouped": [
+        9,
+        9
+      ],
+      "iban_fr_grouped_in_sentence": [
+        2,
+        2
+      ],
+      "iban_fr_grouped_po": [
+        2,
+        2
+      ],
+      "iban_fr_grouped_table": [
+        6,
+        6
+      ],
+      "iban_it_compact": [
+        2,
+        2
+      ],
+      "iban_it_compact_in_sentence": [
+        3,
+        3
+      ],
+      "iban_it_compact_po": [
+        1,
+        1
+      ],
+      "iban_it_grouped": [
+        2,
+        2
+      ],
+      "iban_it_grouped_in_sentence": [
+        1,
+        1
+      ],
+      "iban_it_grouped_po": [
+        1,
+        1
+      ],
+      "iban_it_grouped_table": [
+        5,
+        5
+      ],
+      "iban_nl_compact": [
+        3,
+        3
+      ],
+      "iban_nl_compact_in_sentence": [
+        1,
+        1
+      ],
+      "iban_nl_compact_po": [
+        1,
+        1
+      ],
+      "iban_nl_grouped_in_sentence": [
+        1,
+        1
+      ],
+      "iban_nl_grouped_table": [
+        6,
+        6
+      ],
+      "iban_pl_compact_in_sentence": [
+        1,
+        1
+      ],
+      "iban_pl_compact_po": [
+        2,
+        2
+      ],
+      "iban_pl_grouped": [
+        2,
+        2
+      ],
+      "iban_pl_grouped_in_sentence": [
+        2,
+        2
+      ],
+      "iban_pl_grouped_po": [
+        1,
+        1
+      ],
+      "iban_pl_grouped_table": [
+        4,
+        4
+      ],
+      "iban_pt_compact": [
+        3,
+        3
+      ],
+      "iban_pt_compact_in_sentence": [
+        1,
+        1
+      ],
+      "iban_pt_grouped": [
+        2,
+        2
+      ],
+      "iban_pt_grouped_in_sentence": [
+        1,
+        1
+      ],
+      "iban_pt_grouped_table": [
+        5,
+        5
+      ],
+      "person_all_caps": [
+        0,
+        3
+      ],
+      "person_all_caps_buyer": [
+        0,
+        15
+      ],
+      "person_apostrophe": [
+        0,
+        2
+      ],
+      "person_apostrophe_table": [
+        0,
+        16
+      ],
+      "person_east_asian_table": [
+        0,
+        8
+      ],
+      "person_full": [
+        7,
+        23
+      ],
+      "person_full_in_sentence": [
+        0,
+        15
+      ],
+      "person_full_table": [
+        0,
+        8
+      ],
+      "person_hyphen": [
+        2,
+        19
+      ],
+      "person_hyphen_table": [
+        0,
+        16
+      ],
+      "person_indian": [
+        7,
+        31
+      ],
+      "person_indian_in_sentence": [
+        1,
+        15
+      ],
+      "person_middle_initial": [
+        0,
+        16
+      ],
+      "person_middle_initial_in_sentence": [
+        0,
+        15
+      ],
+      "person_particle": [
+        0,
+        18
+      ],
+      "person_particle_table": [
+        0,
+        7
+      ],
+      "person_single_greeting": [
+        0,
+        15
+      ],
+      "person_single_signature": [
+        0,
+        15
+      ],
+      "person_titled": [
+        20,
+        25
+      ],
+      "person_titled_signature": [
+        12,
+        15
+      ],
+      "phone_de_intl": [
+        10,
+        10
+      ],
+      "phone_de_intl_in_sentence": [
+        3,
+        3
+      ],
+      "phone_de_national": [
+        1,
+        11
+      ],
+      "phone_es_intl": [
+        17,
+        17
+      ],
+      "phone_fr_intl": [
+        12,
+        12
+      ],
+      "phone_fr_intl_in_sentence": [
+        4,
+        4
+      ],
+      "phone_fr_national": [
+        7,
+        7
+      ],
+      "phone_in_landline": [
+        8,
+        8
+      ],
+      "phone_in_mobile_intl": [
+        15,
+        15
+      ],
+      "phone_in_mobile_intl_in_sentence": [
+        3,
+        3
+      ],
+      "phone_in_mobile_plain": [
+        17,
+        17
+      ],
+      "phone_intl_00": [
+        1,
+        1
+      ],
+      "phone_intl_00_in_sentence": [
+        3,
+        3
+      ],
+      "phone_it_intl": [
+        1,
+        1
+      ],
+      "phone_it_intl_in_sentence": [
+        4,
+        4
+      ],
+      "phone_nl_intl": [
+        5,
+        5
+      ],
+      "phone_nl_intl_in_sentence": [
+        1,
+        1
+      ],
+      "phone_uk_intl": [
+        4,
+        4
+      ],
+      "phone_uk_intl_mobile_compact": [
+        2,
+        2
+      ],
+      "phone_uk_leeds": [
+        7,
+        7
+      ],
+      "phone_uk_london": [
+        7,
+        7
+      ],
+      "phone_uk_mobile": [
+        6,
+        6
+      ],
+      "phone_uk_mobile_in_sentence": [
+        5,
+        5
+      ],
+      "phone_us_dashes": [
+        4,
+        10
+      ],
+      "phone_us_dots": [
+        4,
+        4
+      ],
+      "phone_us_intl": [
+        8,
+        8
+      ],
+      "phone_us_intl_in_sentence": [
+        7,
+        7
+      ],
+      "phone_us_parens": [
+        0,
+        2
+      ],
+      "tax_id_ein": [
+        0,
+        21
+      ],
+      "tax_id_gstin": [
+        32,
+        32
+      ],
+      "tax_id_pan": [
+        32,
+        32
+      ],
+      "tax_id_vat_at": [
+        3,
+        4
+      ],
+      "tax_id_vat_be": [
+        4,
+        4
+      ],
+      "tax_id_vat_de": [
+        16,
+        16
+      ],
+      "tax_id_vat_de_in_sentence": [
+        0,
+        5
+      ],
+      "tax_id_vat_de_spaced": [
+        2,
+        6
+      ],
+      "tax_id_vat_es": [
+        11,
+        17
+      ],
+      "tax_id_vat_es_in_sentence": [
+        0,
+        5
+      ],
+      "tax_id_vat_fr": [
+        0,
+        6
+      ],
+      "tax_id_vat_fr_in_sentence": [
+        0,
+        1
+      ],
+      "tax_id_vat_fr_spaced": [
+        4,
+        13
+      ],
+      "tax_id_vat_gb": [
+        5,
+        16
+      ],
+      "tax_id_vat_gb_in_sentence": [
+        0,
+        4
+      ],
+      "tax_id_vat_gb_spaced": [
+        3,
+        7
+      ],
+      "tax_id_vat_it": [
+        0,
+        3
+      ],
+      "tax_id_vat_nl": [
+        4,
+        4
+      ],
+      "tax_id_vat_pl": [
+        1,
+        3
+      ]
+    },
+    "partial": {
+      "tax_id_vat_gb": 11,
+      "address_us_multiline": 15,
+      "tax_id_vat_fr": 6,
+      "tax_id_vat_gb_spaced": 4,
+      "tax_id_vat_it": 3,
+      "tax_id_vat_fr_spaced": 9,
+      "tax_id_vat_de_in_sentence": 5,
+      "address_in_multipart": 1,
+      "tax_id_vat_gb_in_sentence": 4,
+      "tax_id_vat_de_spaced": 4,
+      "person_particle": 1,
+      "tax_id_vat_fr_in_sentence": 1,
+      "tax_id_vat_pl": 2,
+      "person_middle_initial": 1,
+      "address_in_multipart_in_sentence": 1
+    },
+    "over_masked_spans": {
+      "PERSON": 8,
+      "BANK_CODE": 16,
+      "ADDRESS": 13
+    },
+    "documents_blocked_by_outbound_scan": 0,
+    "missed_and_not_blocked": {
+      "ADDRESS": 52,
+      "BANK_ACCT": 33,
+      "BANK_CODE": 11,
+      "EMAIL": 0,
+      "IBAN": 0,
+      "PERSON": 248,
+      "PHONE": 18,
+      "TAX_ID": 82
+    },
+    "miss_examples": {
+      "address_es_street": "Calle de la Paz 60, 88790 Sevilla",
+      "address_es_street_signature": "Calle Mayor 55, 76486 Valencia",
+      "address_fr_street": "87 rue Victor Hugo, 85289 Lyon",
+      "address_fr_street_signature": "7 rue de la Gare, 79475 Nantes",
+      "address_in_flat": "Flat 234, Shanti Residency, Gandhi Marg, Surat 395003",
+      "address_in_flat_in_sentence": "Flat 556, Lotus Apartments, Station Road, Bengaluru 560001",
+      "address_in_landmark": "15/7, Near Ganesh Temple, Shivaji Colony, Jaipur, Rajasthan",
+      "address_in_multipart": "Plot 18, Sector 9, Udyog Nagar, Jaipur, Rajasthan 302001",
+      "address_in_multipart_in_sentence": "Plot 73, Sector 19, Industrial Area Phase II, Surat, Gujarat 395003",
+      "address_us_multiline": "1402 Harbor Road\nSuite 770\nSpringfield, IL 62704",
+      "address_us_street": "2703 Lakeview Boulevard, Madison, WI 53703",
+      "address_us_street_in_sentence": "6401 Elm Court, Madison, WI 53703",
+      "bank_acct_de_kto": "43933283",
+      "bank_acct_uk8": "21876643",
+      "bank_acct_us_digits": "71851337",
+      "bank_code_bic8": "UMADITQQ",
+      "bank_code_sortcode": "96-37-84",
+      "over:ADDRESS": ":",
+      "over:BANK_CODE": "transfer",
+      "over:PERSON": "Smt",
+      "person_all_caps": "LUKAS HARTMANN",
+      "person_all_caps_buyer": "SOFIA LINDQVIST",
+      "person_apostrophe": "Maeve O'Sullivan",
+      "person_apostrophe_table": "Declan O'Brien",
+      "person_east_asian_table": "Hiroshi Tanaka",
+      "person_full": "Mateo Lindqvist",
+      "person_full_in_sentence": "Ingrid Bianchi",
+      "person_full_table": "Hannah Moreau",
+      "person_hyphen": "Marie-Claire Dubois",
+      "person_hyphen_table": "Jean-Luc Marchetti",
+      "person_indian": "Arjun Chaudhary",
+      "person_indian_in_sentence": "Vikram Iyer",
+      "person_middle_initial": "Jonas T. Fitzgerald",
+      "person_middle_initial_in_sentence": "Oliver F. Hartmann",
+      "person_particle": "Maria van der Berg",
+      "person_particle_table": "Carlos de Souza",
+      "person_single_greeting": "Dmitri",
+      "person_single_signature": "Dmitri",
+      "person_titled": "Lukas Bianchi",
+      "person_titled_signature": "Elena Kowalski",
+      "phone_de_national": "089 / 497576-11",
+      "phone_us_dashes": "415-555-0152",
+      "phone_us_parens": "(415) 555-0145",
+      "tax_id_ein": "48-6066892",
+      "tax_id_vat_at": "ATU66202103",
+      "tax_id_vat_de_in_sentence": "DE633785765",
+      "tax_id_vat_de_spaced": "DE 040718293",
+      "tax_id_vat_es": "ESK2774621T",
+      "tax_id_vat_es_in_sentence": "ESW7495252S",
+      "tax_id_vat_fr": "FR07540091714",
+      "tax_id_vat_fr_in_sentence": "FR96214375631",
+      "tax_id_vat_fr_spaced": "FR 57 211793764",
+      "tax_id_vat_gb": "GB967929081",
+      "tax_id_vat_gb_in_sentence": "GB994434379",
+      "tax_id_vat_gb_spaced": "GB 256 7851 36",
+      "tax_id_vat_it": "IT67430817239",
+      "tax_id_vat_pl": "PL3935992458"
+    }
+  },
+  "corpus": {
+    "invoices": 90,
+    "values": 630,
+    "leaked": {
+      "E/contact": [
+        16,
+        16
+      ]
+    },
+    "protected": [
+      614,
+      630
+    ]
+  }
+}

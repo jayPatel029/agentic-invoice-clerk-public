@@ -1,0 +1,28 @@
+# Secrets
+.env
+secrets/
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime
+logs/
+/data/
+backups/
+inbox/
+
+# Local editor settings
+.claude/settings.local.json
+
+# Local invoice inbox (synthetic files only)
+/data/

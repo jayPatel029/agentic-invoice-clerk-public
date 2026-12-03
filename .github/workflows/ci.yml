@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3 (no floating major tag published)
+      - run: uv sync --locked
+      - name: Lint
+        run: make lint
+      - name: Types
+        run: make typecheck
+      - name: Tests
+        run: make test
+      - name: Dependency audit
+        run: make audit
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Gitleaks (full history)
+        run: >
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1
+          git /repo --config /repo/.gitleaks.toml --redact --verbose
+
+  image-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build app image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+      - name: Validate compose file
+        run: cp .env.example .env && docker compose config --quiet
+
+  # M3: network isolation and the hostile-agent drill against the real stack.
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+      - run: uv sync --locked
+      - name: Local .env with random values
+        run: make env
+      - name: Start stack
+        run: make up
+      - name: Network isolation check
+        run: make netcheck
+      - name: Hostile agent drill
+        run: make attack
+      - name: End to end (fake model)
+        run: make e2e
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --no-color | tail -200
+      - name: Stop
+        if: always()
+        run: make down

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import when %}
+{% block title %}Flags{% endblock %}
+{% block body %}
+<h1>Flags and problem jobs</h1>
+<table>
+<tr><th>Reason</th><th>Jobs</th></tr>
+{% for reason, n in counts %}<tr><td><span class="tag">{{ reason }}</span></td><td class="num">{{ n }}</td></tr>
+{% else %}<tr><td colspan="2" class="muted">No flags.</td></tr>{% endfor %}
+</table>
+<h2>Jobs needing a person (needs_review, quarantined, failed)</h2>
+<table>
+<tr><th>Updated</th><th>File</th><th>State</th><th>Reasons</th><th></th></tr>
+{% for j in jobs %}
+<tr><td>{{ when(j.updated_at) }}</td><td>{{ j.filename }}</td><td><span class="tag {{ j.state }}">{{ j.state }}</span></td>
+<td>{% for r in j.reasons %}<span class="tag">{{ r }}</span> {% endfor %}</td><td><a href="/jobs/{{ j.id }}">Open</a></td></tr>
+{% endfor %}
+</table>
+{% endblock %}

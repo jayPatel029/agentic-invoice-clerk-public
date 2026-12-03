@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import when %}
+{% block title %}Audit{% endblock %}
+{% block body %}
+<h1>Audit log</h1>
+{% if chain.ok %}
+<p class="notice good">Hash chain OK: {{ chain.checked }} events verified. Anchor <code>{{ chain.detail }}</code></p>
+{% else %}
+<p class="error">Hash chain BROKEN: {{ chain.detail }} ({{ chain.checked }} events checked). Treat as an incident.</p>
+{% endif %}
+<table>
+<tr><th>Seq</th><th>Time</th><th>Stage</th><th>Agent</th><th>Tool</th><th>Decision</th><th>Rule</th><th>Outcome</th><th>Job</th></tr>
+{% for e in rows %}
+<tr><td class="num">{{ e.seq }}</td><td>{{ when(e.time) }}</td><td>{{ e.stage }}</td><td>{{ e.agent or "" }}</td>
+<td><code>{{ e.tool }}</code></td><td><span class="tag {{ e.decision }}">{{ e.decision }}</span></td><td>{{ e.rule }}</td>
+<td>{{ e.outcome or "" }}</td><td>{% if e.job_id %}<code>{{ e.job_id[:8] }}</code>{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% if older %}<p><a href="/audit?before={{ older }}">Older events</a></p>{% endif %}
+{% endblock %}

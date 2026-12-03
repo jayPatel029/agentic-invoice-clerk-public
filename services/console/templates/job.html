@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import approval_status, when %}
+{% block title %}Job{% endblock %}
+{% block body %}
+<h1>Job {{ j.filename }}</h1>
+<dl>
+  <dt>State</dt><dd><span class="tag {{ j.state }}">{{ j.state }}</span> (attempts {{ j.attempts }})</dd>
+  <dt>Reasons</dt><dd>{% for r in j.reasons %}<span class="tag">{{ r }}</span> {% else %}—{% endfor %}</dd>
+  <dt>Received / updated</dt><dd>{{ when(j.created_at) }} / {{ when(j.updated_at) }}</dd>
+  {% if j.bill_id %}<dt>Draft bill</dt><dd>#{{ j.bill_id }}</dd>{% endif %}
+  {% if approval %}<dt>Approval</dt><dd><a href="/approvals/{{ approval.id }}">{{ approval.tool }}</a> {{ approval_status(approval, now) }}{% if approval.status == "used" %} (executed){% endif %}</dd>{% endif %}
+  {% if j.last_error %}<dt>Last error</dt><dd>{{ j.last_error }}</dd>{% endif %}
+  <dt>SHA-256</dt><dd><code>{{ j.source_sha256 }}</code></dd>
+  <dt>Job ID</dt><dd><code>{{ j.id }}</code></dd>
+</dl>
+{% if has_pdf %}<p><a href="/jobs/{{ j.id }}/original">Download original PDF</a> (download only; open it in a PDF reader you trust)</p>{% endif %}
+<h2>Masked text</h2>
+<p class="muted">Untrusted document content, shown as plain text.</p>
+<pre class="doc">{{ j.masked_text or "(no text: scanned or not extracted)" }}</pre>
+{% endblock %}

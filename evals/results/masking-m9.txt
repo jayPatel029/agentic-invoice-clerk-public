@@ -1,0 +1,88 @@
+# make mask-eval, 2026-12-02
+Indian development set (rules were tuned on it: optimistic): 300 documents, 2050 labelled values (seed 21)
+kind             found  recall   missed and not blocked by the outbound scan
+ADDRESS      330/330    100.0%   0
+BANK_ACCT    220/220    100.0%   0
+BANK_CODE    152/152    100.0%   0
+EMAIL        119/119    100.0%   0
+PERSON       506/506    100.0%   0
+PHONE        320/320    100.0%   0
+TAX_ID       298/298    100.0%   0
+UPI          105/105    100.0%   0
+By format (misses only):
+Over-masked spans (cover no labelled value): none
+Documents the outbound scan would quarantine: 0/300
+
+Independent Indian holdout (written without seeing the rules; never tuned on): 200 documents, 1548 labelled values (seed 31)
+kind             found  recall   missed and not blocked by the outbound scan
+ADDRESS      141/225     62.7%   78
+BANK_ACCT    112/125     89.6%   13
+BANK_CODE    157/157    100.0%   0
+EMAIL        100/100    100.0%   0
+PERSON       150/375     40.0%   200
+PHONE        156/225     69.3%   49
+TAX_ID       250/266     94.0%   15
+UPI           75/75     100.0%   0
+By format (misses only):
+  acct_grouped_hyphen                  12/25    48.0%  partial=0  e.g. '2568-8295-9340-62'
+  addr_multiline_landmark               0/19     0.0%  partial=19  e.g. 'Plot No. 3, Zoo Road\nNear City Hospital, Opp. City Hospital\nGuwahati, Assam - 781 227'
+  addr_multiline_shop_behind            0/24     0.0%  partial=11  e.g. 'Shop No. 26, Ground Floor, Krishna Heights,\nBehind Railway Station, Vijay Nagar,\nIndore 452776, Madhya Pradesh'
+  addr_multiline_shop_behind_table      0/5      0.0%  partial=5  e.g. 'Shop No. 4, Ground Floor, Jai Hind Chambers,, Behind Old Post Office, Behala,, Kolkata 700368, West Bengal'
+  addr_multiline_wing_pincode           0/17     0.0%  partial=7  e.g. 'Green Meadows Society, B Wing, Flat 609,\nSadar, Nagpur, Maharashtra\nPIN Code 440918'
+  addr_pin_label                        4/19    21.1%  partial=1  e.g. '31/3, Vaishali Nagar, Jaipur, Jaipur, Rajasthan, PIN: 302902'
+  addr_pin_label_table                  0/4      0.0%  partial=1  e.g. '20/7, Gandhipuram, Coimbatore, Coimbatore, Tamil Nadu, PIN: 641356'
+  person_allcaps                        2/8     25.0%  partial=4  e.g. 'LAKSHMI KUMARI REDDY'
+  person_allcaps_dr                     8/9     88.9%  partial=1  e.g. 'DEEPA KUMARI SHAH'
+  person_allcaps_initials               0/12     0.0%  partial=0  e.g. 'T B BANERJEE'
+  person_allcaps_initials_dr            0/3      0.0%  partial=0  e.g. 'B X KULKARNI'
+  person_allcaps_initials_mr            0/5      0.0%  partial=0  e.g. 'Z S SHARMA'
+  person_allcaps_initials_ms            0/6      0.0%  partial=0  e.g. 'A J RAO'
+  person_allcaps_initials_shri          0/1      0.0%  partial=0  e.g. 'Q W MISHRA'
+  person_allcaps_initials_smt           0/5      0.0%  partial=0  e.g. 'X U HAZARIKA'
+  person_allcaps_mr                    12/14    85.7%  partial=2  e.g. "ANIL DEVI D'SOUZA"
+  person_initial_first                  0/10     0.0%  partial=0  e.g. 'K. Harpreet'
+  person_initial_first_dr               0/6      0.0%  partial=0  e.g. 'K. Pooja'
+  person_initial_first_mr               0/5      0.0%  partial=0  e.g. 'F. Arun'
+  person_initial_first_ms               0/6      0.0%  partial=0  e.g. 'Q. Ayesha'
+  person_initial_first_shri             0/3      0.0%  partial=0  e.g. 'D. Shreya'
+  person_initial_first_smt              0/4      0.0%  partial=0  e.g. 'Q. Rashmi'
+  person_initial_last                   0/7      0.0%  partial=3  e.g. 'Lakshmi I.'
+  person_initial_last_dr                0/8      0.0%  partial=8  e.g. 'Rajendra K.'
+  person_initial_last_mr                0/4      0.0%  partial=4  e.g. 'Nandini D.'
+  person_initial_last_ms                0/4      0.0%  partial=4  e.g. 'Priya J.'
+  person_initial_last_shri              0/12     0.0%  partial=12  e.g. 'Nandini K.'
+  person_initial_last_smt               0/4      0.0%  partial=4  e.g. 'Deepa L.'
+  person_initials_compact               0/12     0.0%  partial=0  e.g. 'I.D. Pillai'
+  person_initials_compact_dr            0/6      0.0%  partial=0  e.g. 'W.U. Bora'
+  person_initials_compact_mr            0/5      0.0%  partial=0  e.g. 'W.K. Rao'
+  person_initials_compact_ms            0/4      0.0%  partial=0  e.g. 'K.Y. Fernandes'
+  person_initials_compact_shri          0/4      0.0%  partial=0  e.g. 'P.R. Khan'
+  person_initials_compact_smt           0/5      0.0%  partial=0  e.g. 'Y.A. Das'
+  person_initials_two                   0/11     0.0%  partial=0  e.g. 'C. Q. Rao'
+  person_initials_two_dr                0/4      0.0%  partial=0  e.g. 'F. G. Hazarika'
+  person_initials_two_mr                0/6      0.0%  partial=0  e.g. 'C. X. Mehta'
+  person_initials_two_ms                0/4      0.0%  partial=1  e.g. 'F. C. Kurian'
+  person_initials_two_shri              0/4      0.0%  partial=0  e.g. 'M. B. Chaudhary'
+  person_initials_two_smt               0/7      0.0%  partial=0  e.g. 'W. A. Gill'
+  person_single_name                    1/6     16.7%  partial=0  e.g. 'Debashis'
+  person_surname_first                  0/9      0.0%  partial=3  e.g. 'Nair, Kuldeep'
+  person_surname_first_dr               0/3      0.0%  partial=3  e.g. 'Kapoor, Vikram'
+  person_surname_first_mr               0/3      0.0%  partial=3  e.g. 'Patel, Prakash'
+  person_surname_first_ms               0/5      0.0%  partial=5  e.g. 'Pandey, Prakash'
+  person_surname_first_shri             0/4      0.0%  partial=4  e.g. 'Nair, Jignesh'
+  person_surname_first_smt              0/2      0.0%  partial=2  e.g. 'Thakur, Kavita'
+  person_three_part                     7/11    63.6%  partial=0  e.g. 'Pooja Faisal Reddy'
+  person_three_part_shri                5/6     83.3%  partial=1  e.g. 'Ayesha Kumari Hegde'
+  person_two_part                       4/7     57.1%  partial=0  e.g. 'Biswajit Chatterjee'
+  phone_mobile_hyphen_5_5               5/24    20.8%  partial=0  e.g. '63276-12350'
+  phone_std_hyphen                      1/20     5.0%  partial=0  e.g. '079-31290238'
+  phone_std_parens                      9/28    32.1%  partial=0  e.g. '(033) 2317 5096'
+  phone_tollfree_hyphen                 6/18    33.3%  partial=0  e.g. '1800-886-7200'
+  udyam                                 0/16     0.0%  partial=0  e.g. 'UDYAM-WB-21-4532691'
+Over-masked spans (cover no labelled value): {'BANK_ACCT': 25}
+Documents the outbound scan would quarantine: 18/200
+
+Invoice corpus: 92 text invoices (all layouts), 644 values
+protected 627/644 (97.4%); leaked (layout/field): {'E/contact': [17, 17]}
+
+wrote evals/results/masking.json

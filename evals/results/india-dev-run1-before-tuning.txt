@@ -1,0 +1,34 @@
+Indian dev set run 1: 300 documents, 2034 labelled values (seed 21)
+kind             found  recall   missed and not blocked by the outbound scan
+ADDRESS       71/318     22.3%   247
+BANK_ACCT    215/313     68.7%   98
+BANK_CODE    150/150    100.0%   0
+EMAIL        138/138    100.0%   0
+PERSON       168/470     35.7%   302
+PHONE        290/290    100.0%   0
+TAX_ID       270/355     76.1%   85
+By format (misses only):
+  addr_floor                            0/45     0.0%  partial=8  e.g. '3rd Floor, Shree Ganesh Complex, Link Road, Jaipur 400093'
+  addr_near                             0/27     0.0%  partial=0  e.g. 'Shop 5, Near Railway Station, Guindy, Bengaluru 700091'
+  addr_plot                             0/36     0.0%  partial=2  e.g. 'Plot No. 250, Sector 33, Kakkanad, Jaipur - 380009'
+  addr_po_box                           0/39     0.0%  partial=0  e.g. 'Post Box No. 658, Ahmedabad 302017'
+  addr_regd_office                      0/36     0.0%  partial=0  e.g. '48, Laxmi Industrial Estate, HITEC City, Jaipur 302017'
+  addr_road_state                       0/40     0.0%  partial=33  e.g. '48/1, Station Road, Bengaluru, Tamil Nadu 682030'
+  addr_unlabelled                       0/24     0.0%  partial=0  e.g. '10, Laxmi Industrial Estate, Navrangpura, Bengaluru 560058'
+  cin                                   0/41     0.0%  partial=0  e.g. 'U31265KA2006PTC936290'
+  person_above_signatory                0/39     0.0%  partial=0  e.g. 'Ananya Kulkarni'
+  person_caps                           0/36     0.0%  partial=0  e.g. 'FATIMA MEHTA'
+  person_contact                        0/34     0.0%  partial=0  e.g. 'Priya Krishnan'
+  person_dear_title                     6/37    16.2%  partial=31  e.g. 'Ms. Krishnan'
+  person_initial                        0/27     0.0%  partial=27  e.g. 'Aditya N. Sharma'
+  person_proprietor                     0/34     0.0%  partial=0  e.g. 'Priya Gupta'
+  person_signatory                      0/35     0.0%  partial=0  e.g. 'Rahul Krishnan'
+  person_titled                         8/36    22.2%  partial=28  e.g. 'Mr. Priya Deshmukh'
+  person_unlabelled                     0/38     0.0%  partial=0  e.g. 'Arjun Chatterjee'
+  tan                                   0/44     0.0%  partial=0  e.g. 'YGCT77229O'
+  upi_labelled                          0/27     0.0%  partial=0  e.g. 'priya.pillai@okaxis'
+  upi_sentence                          0/37     0.0%  partial=37  e.g. '7991463750@ybl'
+  upi_vpa                               0/34     0.0%  partial=0  e.g. 'birch32@oksbi'
+Over-masked spans (cover no labelled value): {'BANK_CODE': 40, 'PERSON': 34}
+Documents the outbound scan would quarantine: 0/300
+

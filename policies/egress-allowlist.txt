@@ -1,0 +1,4 @@
+# Hosts the agent may reach through the egress proxy (HTTPS CONNECT on port 443 only).
+# Exact names; no wildcards; no IP addresses. One per line. Verified against provider docs in M4.
+api.groq.com
+generativelanguage.googleapis.com

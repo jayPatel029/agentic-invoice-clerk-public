@@ -1,0 +1,8 @@
+title = "agentic-invoice-clerk gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder values in the example env file"
+paths = ['''\.env\.example$''']

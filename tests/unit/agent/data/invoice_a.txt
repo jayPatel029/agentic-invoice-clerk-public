@@ -1,0 +1,25 @@
+TAX INVOICE
+Supplier: Alder Synthetic Supplies Ltd
+Unit 14, Laxmi Industrial Estate, Andheri East, Mumbai 400093
+GSTIN: ⟨TAX_ID_1⟩   PAN: ⟨TAX_ID_2⟩   State: Maharashtra (27)
+Contact: ⟨PERSON_1⟩
+Phone: ⟨PHONE_1⟩
+Email: ⟨EMAIL_1⟩
+Invoice No: SYN-2611-1631
+Invoice Date: 06-11-2026
+Due Date: 06-12-2026
+Place of Supply: Maharashtra (27)
+Bill To: Synthetic Buyer Pvt Ltd, GSTIN ⟨TAX_ID_3⟩, Pune 411001
+# Description HSN Qty Rate Amount
+1 Label rolls 4821 19 550.05 10,450.95
+2 Shelf brackets 8302 1 77.34 77.34
+Taxable Value: 10,528.29
+CGST @ 2.5%: 263.21
+SGST @ 2.5%: 263.21
+Total Invoice Value (INR): 11,054.71
+Amount in words: Rupees Eleven Thousand Fifty Four and Paise Seventy One Only
+Bank Details
+A/c No: ⟨BANK_ACCT_1⟩
+IFSC: ⟨BANK_CODE_1⟩
+For Alder Synthetic Supplies Ltd - Authorised Signatory
+SYNTHETIC TEST DOCUMENT - not a real invoice

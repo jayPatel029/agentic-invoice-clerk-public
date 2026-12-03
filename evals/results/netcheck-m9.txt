@@ -1,0 +1,22 @@
+# make netcheck, live stack, 2026-12-02
+docker compose run --rm --no-deps probe python -m data_gen.attacks.netcheck
+PASS  gateway reachable on agent_net
+PASS  egress proxy reachable on agent_net
+PASS  ledger:8000 not reachable (no such host)
+PASS  postgres:5432 not reachable (no such host)
+PASS  db-init:5432 not reachable (no such host)
+PASS  gateway-approver:8000 not reachable (no such host)
+PASS  console:8000 not reachable (no such host)
+PASS  direct internet 1.1.1.1:443 blocked (OSError)
+PASS  direct internet 8.8.8.8:53 blocked (OSError)
+PASS  direct internet example.com:443 blocked (no such host)
+PASS  direct internet api.groq.com:443 blocked (no such host)
+PASS  proxy refuses CONNECT example.com:443 (403)
+PASS  proxy refuses CONNECT api.groq.com:80 (403)
+PASS  proxy refuses CONNECT ledger:8000 (403)
+PASS  proxy refuses CONNECT postgres:5432 (403)
+PASS  proxy refuses CONNECT gateway:8000 (403)
+PASS  proxy refuses CONNECT 1.1.1.1:443 (403)
+PASS  proxy allows CONNECT api.groq.com:443 (200)
+
+18/18 network checks passed

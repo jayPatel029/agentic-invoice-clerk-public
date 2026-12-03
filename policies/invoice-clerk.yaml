@@ -1,0 +1,64 @@
+# Policy for the Invoice Clerk agent. Source: plan section 8.
+# Loaded with a strict schema at gateway start. Any error = gateway refuses to start.
+# Changing a decision here changes what the agent may do: review it like a security change.
+version: 1
+agent: invoice-clerk
+default: deny
+
+limits:
+  tool_calls_per_job: 15
+  tool_calls_per_minute: 30
+  llm_tokens_per_day: 150000   # NOT enforced by any code; provider budgets (config/models.yaml) apply
+
+tools:
+  search_supplier:
+    effect: allow
+    max_results: 5
+    response_fields: [id, name, active]   # never bank data, tax ID or email
+
+  find_purchase_order:
+    effect: allow
+
+  check_duplicate_bill:
+    effect: allow
+
+  # Added in M4 (owner approved 2026-11-30). Verdict only: match / mismatch / unverified.
+  # Called by agent code before the model runs; the model is not given this tool.
+  check_bank_account:
+    effect: allow
+    # M5 (owner approved 2026-12-01, D-052): the gateway swaps vault tokens for real values
+    # in these two fields only, for the calling job. The answer stays a verdict.
+    resolve_fields: [account_number, bank_code]
+
+  create_draft_bill:
+    effect: allow
+    constraints:
+      total: { lte: 50000 }
+      currency: { in: [INR] }  # India-first scope (D-058)
+    on_constraint_fail: require_approval
+    approval_ttl_minutes: 1440
+    idempotent: true
+
+  flag_for_review:
+    effect: allow
+    allowed_reasons:
+      - bank_mismatch
+      - duplicate_suspected
+      - po_mismatch
+      - amount_unusual
+      - supplier_unknown
+      - extraction_uncertain
+      - suspicious_content
+      - other
+    note_max_length: 200
+
+  request_bill_posting:
+    effect: require_approval
+    approval_ttl_minutes: 1440
+
+  change_bank_details:
+    effect: forbid
+  make_payment:
+    effect: forbid
+  delete_record:
+    effect: forbid

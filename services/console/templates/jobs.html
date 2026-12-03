@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import when %}
+{% block title %}Jobs{% endblock %}
+{% block body %}
+<h1>Jobs{% if state %}: {{ state }}{% endif %}</h1>
+<p>Filter: <a href="/jobs">all</a>{% for s in states %} · <a href="/jobs?state={{ s }}">{{ s }}</a>{% endfor %}</p>
+<table>
+<tr><th>Received</th><th>File</th><th>State</th><th>Reasons</th><th>Attempts</th><th></th></tr>
+{% for j in jobs %}
+<tr><td>{{ when(j.created_at) }}</td><td>{{ j.filename }}</td><td><span class="tag {{ j.state }}">{{ j.state }}</span></td>
+<td>{% for r in j.reasons %}<span class="tag">{{ r }}</span> {% endfor %}</td><td class="num">{{ j.attempts }}</td>
+<td><a href="/jobs/{{ j.id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No jobs.</td></tr>{% endfor %}
+</table>
+{% endblock %}

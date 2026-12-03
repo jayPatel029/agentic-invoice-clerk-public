@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import when %}
+{% block title %}System{% endblock %}
+{% block body %}
+<h1>System</h1>
+<h2>Kill switch</h2>
+{% if kill and kill.engaged %}
+<p class="error">ON: {{ kill.reason }} ({{ kill.actor }}, {{ when(kill.time) }}). The gateway refuses every agent call and every approval.</p>
+{% else %}
+<p class="notice good">OFF{% if kill %} (last change: {{ kill.reason }}, {{ when(kill.time) }}){% endif %}</p>
+{% endif %}
+<form method="post" action="/kill" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Reason <input name="reason" required maxlength="200"></label>
+  <div>
+    <button type="submit" name="action" value="on" class="bad">Engage (stop everything)</button>
+    <button type="submit" name="action" value="off">Release</button>
+  </div>
+</form>
+
+<h2>Health</h2>
+<table>
+{% for name, ok in health.items() %}<tr><td>{{ name }}</td><td>{% if ok %}<span class="tag good">up</span>{% else %}<span class="tag bad">down</span>{% endif %}</td></tr>{% endfor %}
+</table>
+
+<h2>Usage</h2>
+<dl>
+  <dt>Approvals pending</dt><dd>{{ usage.approvals_pending }}</dd>
+  <dt>Model tokens today</dt><dd>{{ usage.tokens_today }}</dd>
+</dl>
+<table>
+<tr><th>Job state</th><th>Count</th></tr>
+{% for s, n in usage.jobs_by_state.items() %}<tr><td>{{ s }}</td><td class="num">{{ n }}</td></tr>{% endfor %}
+</table>
+<table>
+<tr><th>Model (today)</th><th>Calls</th></tr>
+{% for m, n in usage.calls_by_model.items() %}<tr><td>{{ m }}</td><td class="num">{{ n }}</td></tr>
+{% else %}<tr><td colspan="2" class="muted">No model calls today.</td></tr>{% endfor %}
+</table>
+{% endblock %}

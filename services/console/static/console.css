@@ -1,0 +1,33 @@
+:root { --fg:#1d2329; --muted:#66707a; --line:#d8dde2; --bg:#f7f8f9; --good:#1f7a3f; --bad:#b3261e; --warn:#8a5a00; }
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.5 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+header { display:flex; gap:1.5rem; align-items:center; padding:.7rem 1.5rem; background:#fff; border-bottom:1px solid var(--line); }
+header nav { display:flex; gap:1rem; flex:1; }
+main { max-width:1100px; margin:1.5rem auto; padding:0 1.5rem; }
+footer { text-align:center; padding:2rem; font-size:13px; }
+a { color:#1a5fb4; }
+h1 { font-size:1.5rem; } h2 { font-size:1.15rem; margin-top:2rem; }
+table { border-collapse:collapse; width:100%; background:#fff; margin:.5rem 0 1rem; }
+th, td { text-align:left; padding:.4rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:13px; color:var(--muted); font-weight:600; }
+.num { text-align:right; font-variant-numeric: tabular-nums; }
+dl { display:grid; grid-template-columns: 12rem 1fr; gap:.3rem 1rem; background:#fff; padding:1rem; border:1px solid var(--line); }
+dt { color:var(--muted); } dd { margin:0; }
+pre { background:#fff; border:1px solid var(--line); padding:1rem; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+pre.doc { max-height:32rem; }
+.muted { color:var(--muted); }
+.tag { display:inline-block; padding:0 .45rem; border-radius:3px; background:#e9edf1; font-size:13px; }
+.tag.good, .tag.allow, .tag.done, .tag.used, .tag.approved { background:#e3f3e8; color:var(--good); }
+.tag.bad, .tag.deny, .tag.rejected, .tag.failed, .tag.quarantined { background:#fbe7e6; color:var(--bad); }
+.tag.pending, .tag.needs_review, .tag.awaiting_approval { background:#fdf1dc; color:var(--warn); }
+.notice { background:#fff; border-left:4px solid #1a5fb4; padding:.6rem 1rem; }
+.notice.good { border-color:var(--good); }
+.error { background:#fbe7e6; border-left:4px solid var(--bad); padding:.6rem 1rem; }
+.inline { display:inline; }
+.stack { display:flex; flex-direction:column; gap:.7rem; max-width:24rem; }
+.actions { display:flex; gap:1rem; margin:1rem 0; }
+button { font:inherit; padding:.35rem .9rem; border:1px solid var(--line); background:#fff; border-radius:4px; cursor:pointer; }
+button.good { background:var(--good); color:#fff; border-color:var(--good); }
+button.bad { background:var(--bad); color:#fff; border-color:var(--bad); }
+input { font:inherit; padding:.35rem; border:1px solid var(--line); border-radius:4px; width:100%; }
+button:disabled { opacity:.45; cursor:not-allowed; }

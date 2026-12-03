@@ -1,0 +1,5 @@
+{% macro approval_status(a, now) -%}
+  {%- if a.status == "pending" and a.expires_at <= now -%}<span class="tag bad">expired</span>
+  {%- else -%}<span class="tag {{ a.status }}">{{ a.status }}</span>{%- endif -%}
+{%- endmacro %}
+{% macro when(t) -%}{{ t.strftime("%Y-%m-%d %H:%M") }}{%- endmacro %}

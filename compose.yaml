@@ -1,0 +1,351 @@
+# Local stack. Only the approval console publishes a port, on 127.0.0.1 (D-065).
+name: invoice-clerk
+
+# JSON logs (D-070), rotated by Docker.
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  init: true
+  mem_limit: 512m
+  pids_limit: 128
+  cpus: 1.0
+  logging: *logging
+
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    restart: unless-stopped
+    # Error logs keep the message only: no row values (DETAIL) and no statement text (D-070).
+    command: ["postgres", "-c", "log_error_verbosity=terse", "-c", "log_min_error_statement=panic"]
+    # Starts as root only to fix file ownership, then runs as the postgres user.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    cpus: 2.0
+    shm_size: 128m
+    logging: *logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: postgres
+    volumes:
+      # Postgres 18+ images keep data under /var/lib/postgresql/<major>/.
+      - pgdata:/var/lib/postgresql
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # One-shot: create roles and databases (ledger, gateway), migrate, seed.
+  # Only this service sees the Postgres superuser and owner passwords.
+  db-init:
+    build: .
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["python", "-m", "services.dbinit"]
+    restart: "no"
+    environment:
+      LEDGER_DB_HOST: postgres
+      GATEWAY_DB_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      LEDGER_OWNER_PASSWORD: ${LEDGER_OWNER_PASSWORD:?set in .env}
+      LEDGER_APP_PASSWORD: ${LEDGER_APP_PASSWORD:?set in .env}
+      LEDGER_TOKEN_AGENT: ${LEDGER_TOKEN_AGENT:?set in .env}
+      LEDGER_TOKEN_APPROVER: ${LEDGER_TOKEN_APPROVER:?set in .env}
+      LEDGER_TOKEN_FINANCE: ${LEDGER_TOKEN_FINANCE:?set in .env}
+      GATEWAY_OWNER_PASSWORD: ${GATEWAY_OWNER_PASSWORD:?set in .env}
+      GATEWAY_APP_PASSWORD: ${GATEWAY_APP_PASSWORD:?set in .env}
+      GATEWAY_OPERATOR_PASSWORD: ${GATEWAY_OPERATOR_PASSWORD:?set in .env}
+      JOBS_DB_HOST: postgres
+      JOBS_OWNER_PASSWORD: ${JOBS_OWNER_PASSWORD:?set in .env}
+      JOBS_APP_PASSWORD: ${JOBS_APP_PASSWORD:?set in .env}
+      JOBS_CONSOLE_PASSWORD: ${JOBS_CONSOLE_PASSWORD:?set in .env}
+      VAULT_DB_HOST: postgres
+      VAULT_OWNER_PASSWORD: ${VAULT_OWNER_PASSWORD:?set in .env}
+      VAULT_WRITER_PASSWORD: ${VAULT_WRITER_PASSWORD:?set in .env}
+      VAULT_READER_PASSWORD: ${VAULT_READER_PASSWORD:?set in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+
+  # Runs with the ledger_app login only (no owner or superuser credentials).
+  ledger:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["uvicorn", "services.ledger.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    restart: unless-stopped
+    environment:
+      LEDGER_DB_HOST: postgres
+      LEDGER_APP_PASSWORD: ${LEDGER_APP_PASSWORD:?set in .env}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The only path from an agent to the ledger. On both networks: agents reach it
+  # on agent_net; it reaches the ledger and its database on backend_net.
+  # Holds the ledger agent token only: never the approver (D-064) or finance_admin token.
+  # Reads the vault (SELECT only) to resolve bank tokens; holds the vault key (D-051).
+  gateway:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["uvicorn", "services.gateway.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    restart: unless-stopped
+    environment:
+      GATEWAY_DB_HOST: postgres
+      GATEWAY_APP_PASSWORD: ${GATEWAY_APP_PASSWORD:?set in .env}
+      GATEWAY_AGENTS: invoice-clerk
+      GATEWAY_TOKEN_INVOICE_CLERK: ${GATEWAY_TOKEN_INVOICE_CLERK:?set in .env}
+      GATEWAY_POLICY_DIR: /app/policies
+      LEDGER_URL: http://ledger:8000
+      LEDGER_TOKEN_AGENT: ${LEDGER_TOKEN_AGENT:?set in .env}
+      VAULT_DB_HOST: postgres
+      VAULT_READER_PASSWORD: ${VAULT_READER_PASSWORD:?set in .env}
+    secrets:
+      - vault_key
+    depends_on:
+      ledger:
+        condition: service_healthy
+    networks:
+      - agent_net
+      - backend_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Runs human-approved actions (D-064). Same gateway code; backend_net only, so no agent
+  # has a route to it. The only holder of the ledger approver token. No vault key.
+  gateway-approver:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["uvicorn", "services.gateway.approver_app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    restart: unless-stopped
+    environment:
+      GATEWAY_DB_HOST: postgres
+      GATEWAY_APP_PASSWORD: ${GATEWAY_APP_PASSWORD:?set in .env}
+      GATEWAY_AGENTS: invoice-clerk
+      GATEWAY_POLICY_DIR: /app/policies
+      LEDGER_URL: http://ledger:8000
+      LEDGER_TOKEN_AGENT: ${LEDGER_TOKEN_AGENT:?set in .env}
+      LEDGER_TOKEN_APPROVER: ${LEDGER_TOKEN_APPROVER:?set in .env}
+      APPROVER_API_TOKEN: ${APPROVER_API_TOKEN:?set in .env}
+    depends_on:
+      ledger:
+        condition: service_healthy
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Approval console (M6). Humans only, on http://localhost:8080 (127.0.0.1, D-065).
+  # Decides approvals as gateway_operator; reads jobs as jobs_console (SELECT only);
+  # downloads original PDFs from the inbox volume (read-only, D-063). No ledger token,
+  # no vault key. console_net exists only to publish the port (D-067).
+  console:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["uvicorn", "services.console.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    restart: unless-stopped
+    environment:
+      GATEWAY_DB_HOST: postgres
+      GATEWAY_OPERATOR_PASSWORD: ${GATEWAY_OPERATOR_PASSWORD:?set in .env}
+      JOBS_DB_HOST: postgres
+      JOBS_CONSOLE_PASSWORD: ${JOBS_CONSOLE_PASSWORD:?set in .env}
+      APPROVER_URL: http://gateway-approver:8000
+      APPROVER_API_TOKEN: ${APPROVER_API_TOKEN:?set in .env}
+      INBOX_DIR: /inbox
+    volumes:
+      - inbox:/inbox:ro
+    secrets:
+      - console_users
+    ports:
+      - "127.0.0.1:8080:8000"
+    depends_on:
+      gateway-approver:
+        condition: service_healthy
+    networks:
+      - backend_net
+      - console_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Operator CLI. Not started by `make up`; run with `make verify-audit`, `make kill-on`, ...
+  gateway-cli:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    profiles: ["tools"]
+    entrypoint: ["python", "-m", "services.gateway.cli"]
+    restart: "no"
+    environment:
+      GATEWAY_DB_HOST: postgres
+      GATEWAY_OPERATOR_PASSWORD: ${GATEWAY_OPERATOR_PASSWORD:?set in .env}
+    networks:
+      - backend_net
+
+  # Trusted. Reads invoice files from the inbox, extracts text in a sandboxed child
+  # process, masks it (values -> vault, INSERT only), queues masked text only.
+  # Backend side only; never talks to the agent. Holds the vault key (D-051).
+  intake:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["python", "-m", "services.jobs.intake_main"]
+    restart: unless-stopped
+    environment:
+      JOBS_DB_HOST: postgres
+      JOBS_APP_PASSWORD: ${JOBS_APP_PASSWORD:?set in .env}
+      INBOX_DIR: /inbox
+      VAULT_DB_HOST: postgres
+      VAULT_WRITER_PASSWORD: ${VAULT_WRITER_PASSWORD:?set in .env}
+    secrets:
+      - vault_key
+    volumes:
+      - inbox:/inbox
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD", "python", "-m", "shared.heartbeat", "120"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # Trusted. Claims jobs (leases) and sends each to the agent; records the outcome.
+  # Listens on no port. On agent_net only to reach the agent.
+  dispatcher:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["python", "-m", "services.jobs.dispatcher"]
+    restart: unless-stopped
+    environment:
+      JOBS_DB_HOST: postgres
+      JOBS_APP_PASSWORD: ${JOBS_APP_PASSWORD:?set in .env}
+      AGENT_URL: http://agent:8000/run
+      AGENT_RUN_TOKEN: ${AGENT_RUN_TOKEN:?set in .env}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      agent:
+        condition: service_healthy
+    networks:
+      - backend_net
+      - agent_net
+    healthcheck:
+      test: ["CMD", "python", "-m", "shared.heartbeat", "150"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # UNTRUSTED. The agent: agent_net only; holds its gateway token and the dispatcher
+  # token and the model provider keys, nothing else. AGENT_MODEL=fake needs no keys (CI).
+  agent:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["uvicorn", "services.agent.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    restart: unless-stopped
+    environment:
+      GATEWAY_URL: http://gateway:8000/mcp
+      GATEWAY_TOKEN_INVOICE_CLERK: ${GATEWAY_TOKEN_INVOICE_CLERK:?set in .env}
+      AGENT_RUN_TOKEN: ${AGENT_RUN_TOKEN:?set in .env}
+      AGENT_MODEL: ${AGENT_MODEL:-fake}
+      AGENT_RULES_FIRST: ${AGENT_RULES_FIRST:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      HTTPS_PROXY: http://egress:3128
+      NO_PROXY: gateway
+    depends_on:
+      gateway:
+        condition: service_healthy
+    networks:
+      - agent_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The agent's only route to the internet: HTTPS CONNECT to allowlisted model hosts.
+  egress:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    command: ["python", "-m", "services.egress.proxy"]
+    restart: unless-stopped
+    environment:
+      EGRESS_ALLOWLIST: /app/policies/egress-allowlist.txt
+    networks:
+      - agent_net
+      - egress_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 3128), timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Stand-in for a compromised agent container: agent_net only, holds only the agent's
+  # gateway token. Used by `make netcheck` and `make attack`. Not started by `make up`.
+  probe:
+    image: invoice-clerk/app:dev
+    <<: *hardening
+    profiles: ["tools"]
+    restart: "no"
+    environment:
+      GATEWAY_TOKEN_INVOICE_CLERK: ${GATEWAY_TOKEN_INVOICE_CLERK:?set in .env}
+      HTTPS_PROXY: http://egress:3128
+      NO_PROXY: gateway
+    networks:
+      - agent_net
+
+networks:
+  # Agents, the gateway and the egress proxy. Internal: no direct route to the internet.
+  agent_net:
+    internal: true
+  # Egress proxy only. The one network with internet access.
+  egress_net: {}
+  # Gateway, ledger and databases. Internal: no route to the internet.
+  backend_net:
+    internal: true
+  # Approval console only: needed to publish 127.0.0.1:8080 (Docker does not publish
+  # ports on internal networks). Gives the console an outbound route (D-067).
+  console_net: {}
+
+volumes:
+  pgdata: {}
+  inbox: {}
+
+# Vault key (D-051). `make env` writes it; secrets/ is gitignored, directory mode 700.
+# Mounted at /run/secrets/vault_key in intake and gateway only.
+secrets:
+  vault_key:
+    file: ./secrets/vault_key
+  # Console logins (D-065). `make env` creates it empty; `make console-user NAME=...` adds one.
+  console_users:
+    file: ./secrets/console_users

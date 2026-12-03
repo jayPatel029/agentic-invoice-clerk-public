@@ -1,0 +1,29 @@
+# Model providers, tried in this order. Model names live here only (not in code).
+# Budgets sit BELOW each provider's free limits, so we slow down before the provider refuses.
+# Checked 2026-11-30:
+#   groq  openai/gpt-oss-120b: free plan 30 RPM, 8K TPM, 1K RPD, 200K TPD (console.groq.com/docs/rate-limits).
+#   google gemini-3.5-flash-lite: free limits read by the owner in AI Studio on 2026-12-01:
+#     15 RPM, 250K TPM, 500 RPD, per Cloud project (no daily token limit shown).
+providers:
+  - name: groq
+    kind: groq
+    model: openai/gpt-oss-120b
+    key_env: GROQ_API_KEY
+    requests_per_minute: 25
+    tokens_per_minute: 7000
+    requests_per_day: 900
+    tokens_per_day: 180000
+    reasoning_effort: low       # fewer reasoning tokens (they count against the 8K TPM)
+  - name: google
+    kind: google
+    model: gemini-3.5-flash-lite
+    key_env: GEMINI_API_KEY
+    requests_per_minute: 12
+    tokens_per_minute: 200000
+    requests_per_day: 450
+    tokens_per_day: 2000000     # own ceiling (none shown); ~450 requests x ~4.5K tokens
+
+# Skip the model when the rules read the invoice completely and every code check agrees.
+rules_first: true
+# Longer documents go to review without a model call (protects the per-minute token budget).
+max_document_chars: 12000

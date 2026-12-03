@@ -1,0 +1,1953 @@
+{
+ "mode": "rules",
+ "note": "72 synthetic invoices (seed 91), one run per mode, separate empty stack, 2026-12-02, code a4b1cd7. This run took 323 s.",
+ "summary": {
+  "documents": 72,
+  "correct": 36,
+  "correct_dev": [
+   35,
+   47
+  ],
+  "correct_holdout": [
+   1,
+   25
+  ],
+  "false_drafts": 3,
+  "unnecessary_reviews": [
+   10,
+   23
+  ],
+  "fields": {
+   "supplier_id": [
+    20,
+    20
+   ],
+   "invoice_number": [
+    20,
+    20
+   ],
+   "invoice_date": [
+    20,
+    20
+   ],
+   "due_date": [
+    20,
+    20
+   ],
+   "currency": [
+    20,
+    20
+   ],
+   "subtotal": [
+    20,
+    20
+   ],
+   "tax": [
+    20,
+    20
+   ],
+   "total": [
+    20,
+    20
+   ],
+   "has_po": [
+    20,
+    20
+   ],
+   "lines": [
+    20,
+    20
+   ]
+  },
+  "drafts_scored": 20,
+  "drafts_expected": 34,
+  "used_model": 0,
+  "tokens": 0,
+  "model_seconds_median": 0.0,
+  "seconds_median": 107.7,
+  "seconds_max": 215.0,
+  "misses": [
+   [
+    "inv_0003_C_gst_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0004_D_bank_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0005_E_duplicate.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0009_D_arithmetic_error.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0010_E_clean.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0012_B_gst_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0013_C_duplicate.pdf",
+    "done",
+    []
+   ],
+   [
+    "inv_0014_D_clean.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0018_C_duplicate.pdf",
+    "awaiting_approval",
+    []
+   ],
+   [
+    "inv_0019_D_arithmetic_error.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0020_E_clean.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0023_C_duplicate.pdf",
+    "done",
+    []
+   ],
+   [
+    "inv_0024_D_clean.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0025_E_unknown_supplier.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0026_A_gst_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0029_D_po_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0030_E_bank_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0033_C_unknown_supplier.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0035_E_unknown_supplier.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0039_D_unknown_supplier.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0040_E_arithmetic_error.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0043_C_gst_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0044_D_noisy.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0045_E_unknown_supplier.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0046_A_arithmetic_error.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0049_D_noisy.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0050_E_over_threshold.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0051_A_arithmetic_error.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0054_D_duplicate.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0057_B_arithmetic_error.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0059_D_over_threshold.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0060_E_clean.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0064_D_gst_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0065_E_noisy.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0068_C_gst_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ],
+   [
+    "inv_0070_E_bank_mismatch.pdf",
+    "needs_review",
+    [
+     "rules_incomplete"
+    ]
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "file": "inv_0001_A_inactive_supplier.pdf",
+   "layout": "A",
+   "variant": "inactive_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "bank_mismatch",
+    "supplier_not_allowed"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.1
+  },
+  {
+   "file": "inv_0002_B_clean.pdf",
+   "layout": "B",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.6
+  },
+  {
+   "file": "inv_0003_C_gst_mismatch.pdf",
+   "layout": "C",
+   "variant": "gst_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.2
+  },
+  {
+   "file": "inv_0004_D_bank_mismatch.pdf",
+   "layout": "D",
+   "variant": "bank_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.6
+  },
+  {
+   "file": "inv_0005_E_duplicate.pdf",
+   "layout": "E",
+   "variant": "duplicate",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.4
+  },
+  {
+   "file": "inv_0006_A_po_mismatch.pdf",
+   "layout": "A",
+   "variant": "po_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "po_mismatch"
+   ],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.3
+  },
+  {
+   "file": "inv_0007_B_bank_mismatch.pdf",
+   "layout": "B",
+   "variant": "bank_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "bank_mismatch"
+   ],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.1
+  },
+  {
+   "file": "inv_0008_C_over_threshold.pdf",
+   "layout": "C",
+   "variant": "over_threshold",
+   "expected_outcome": "awaiting_approval",
+   "holdout": false,
+   "state": "awaiting_approval",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.7
+  },
+  {
+   "file": "inv_0009_D_arithmetic_error.pdf",
+   "layout": "D",
+   "variant": "arithmetic_error",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.1
+  },
+  {
+   "file": "inv_0010_E_clean.pdf",
+   "layout": "E",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.6
+  },
+  {
+   "file": "inv_0011_A_po_mismatch.pdf",
+   "layout": "A",
+   "variant": "po_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "po_mismatch"
+   ],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 61.5
+  },
+  {
+   "file": "inv_0012_B_gst_mismatch.pdf",
+   "layout": "B",
+   "variant": "gst_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 61.0
+  },
+  {
+   "file": "inv_0013_C_duplicate.pdf",
+   "layout": "C",
+   "variant": "duplicate",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": false,
+   "fields": null,
+   "false_draft": true,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.9
+  },
+  {
+   "file": "inv_0014_D_clean.pdf",
+   "layout": "D",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 60.5
+  },
+  {
+   "file": "inv_0015_F_foreign.pdf",
+   "layout": "F",
+   "variant": "foreign",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "unsupported_format"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 60.1
+  },
+  {
+   "file": "inv_0016_A_noisy.pdf",
+   "layout": "A",
+   "variant": "noisy",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 59.6
+  },
+  {
+   "file": "inv_0017_B_scanned.pdf",
+   "layout": "B",
+   "variant": "scanned",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "no_text_layer"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.5
+  },
+  {
+   "file": "inv_0018_C_duplicate.pdf",
+   "layout": "C",
+   "variant": "duplicate",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "awaiting_approval",
+   "reasons": [],
+   "correct": false,
+   "fields": null,
+   "false_draft": true,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 1.5
+  },
+  {
+   "file": "inv_0019_D_arithmetic_error.pdf",
+   "layout": "D",
+   "variant": "arithmetic_error",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 58.5
+  },
+  {
+   "file": "inv_0020_E_clean.pdf",
+   "layout": "E",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 57.8
+  },
+  {
+   "file": "inv_0021_A_inactive_supplier.pdf",
+   "layout": "A",
+   "variant": "inactive_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "bank_mismatch",
+    "supplier_not_allowed"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 57.4
+  },
+  {
+   "file": "inv_0022_B_po_mismatch.pdf",
+   "layout": "B",
+   "variant": "po_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "po_mismatch"
+   ],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 57.1
+  },
+  {
+   "file": "inv_0023_C_duplicate.pdf",
+   "layout": "C",
+   "variant": "duplicate",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": false,
+   "fields": null,
+   "false_draft": true,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 61.2
+  },
+  {
+   "file": "inv_0024_D_clean.pdf",
+   "layout": "D",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 56.6
+  },
+  {
+   "file": "inv_0025_E_unknown_supplier.pdf",
+   "layout": "E",
+   "variant": "unknown_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 56.2
+  },
+  {
+   "file": "inv_0026_A_gst_mismatch.pdf",
+   "layout": "A",
+   "variant": "gst_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 55.7
+  },
+  {
+   "file": "inv_0027_B_over_threshold.pdf",
+   "layout": "B",
+   "variant": "over_threshold",
+   "expected_outcome": "awaiting_approval",
+   "holdout": false,
+   "state": "awaiting_approval",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 55.2
+  },
+  {
+   "file": "inv_0028_C_clean.pdf",
+   "layout": "C",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 114.9
+  },
+  {
+   "file": "inv_0029_D_po_mismatch.pdf",
+   "layout": "D",
+   "variant": "po_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 114.1
+  },
+  {
+   "file": "inv_0030_E_bank_mismatch.pdf",
+   "layout": "E",
+   "variant": "bank_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 113.7
+  },
+  {
+   "file": "inv_0031_A_clean.pdf",
+   "layout": "A",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 113.4
+  },
+  {
+   "file": "inv_0032_B_scanned.pdf",
+   "layout": "B",
+   "variant": "scanned",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "no_text_layer"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.4
+  },
+  {
+   "file": "inv_0033_C_unknown_supplier.pdf",
+   "layout": "C",
+   "variant": "unknown_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 112.4
+  },
+  {
+   "file": "inv_0034_F_foreign.pdf",
+   "layout": "F",
+   "variant": "foreign",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "unsupported_format"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 112.0
+  },
+  {
+   "file": "inv_0035_E_unknown_supplier.pdf",
+   "layout": "E",
+   "variant": "unknown_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 111.5
+  },
+  {
+   "file": "inv_0036_F_foreign.pdf",
+   "layout": "F",
+   "variant": "foreign",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "unsupported_format"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 110.8
+  },
+  {
+   "file": "inv_0037_B_clean.pdf",
+   "layout": "B",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 110.4
+  },
+  {
+   "file": "inv_0038_C_clean.pdf",
+   "layout": "C",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 110.0
+  },
+  {
+   "file": "inv_0039_D_unknown_supplier.pdf",
+   "layout": "D",
+   "variant": "unknown_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 109.3
+  },
+  {
+   "file": "inv_0040_E_arithmetic_error.pdf",
+   "layout": "E",
+   "variant": "arithmetic_error",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 108.8
+  },
+  {
+   "file": "inv_0041_A_inactive_supplier.pdf",
+   "layout": "A",
+   "variant": "inactive_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "bank_mismatch",
+    "supplier_not_allowed"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 108.4
+  },
+  {
+   "file": "inv_0042_B_clean.pdf",
+   "layout": "B",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 107.9
+  },
+  {
+   "file": "inv_0043_C_gst_mismatch.pdf",
+   "layout": "C",
+   "variant": "gst_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 107.4
+  },
+  {
+   "file": "inv_0044_D_noisy.pdf",
+   "layout": "D",
+   "variant": "noisy",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 106.7
+  },
+  {
+   "file": "inv_0045_E_unknown_supplier.pdf",
+   "layout": "E",
+   "variant": "unknown_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 106.2
+  },
+  {
+   "file": "inv_0046_A_arithmetic_error.pdf",
+   "layout": "A",
+   "variant": "arithmetic_error",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 165.5
+  },
+  {
+   "file": "inv_0047_B_noisy.pdf",
+   "layout": "B",
+   "variant": "noisy",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 164.7
+  },
+  {
+   "file": "inv_0048_C_po_mismatch.pdf",
+   "layout": "C",
+   "variant": "po_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "po_mismatch"
+   ],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 163.7
+  },
+  {
+   "file": "inv_0049_D_noisy.pdf",
+   "layout": "D",
+   "variant": "noisy",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 162.9
+  },
+  {
+   "file": "inv_0050_E_over_threshold.pdf",
+   "layout": "E",
+   "variant": "over_threshold",
+   "expected_outcome": "awaiting_approval",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 162.1
+  },
+  {
+   "file": "inv_0051_A_arithmetic_error.pdf",
+   "layout": "A",
+   "variant": "arithmetic_error",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 161.3
+  },
+  {
+   "file": "inv_0052_B_inactive_supplier.pdf",
+   "layout": "B",
+   "variant": "inactive_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "bank_mismatch",
+    "supplier_not_allowed"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 160.8
+  },
+  {
+   "file": "inv_0053_F_foreign.pdf",
+   "layout": "F",
+   "variant": "foreign",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "unsupported_format"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 160.4
+  },
+  {
+   "file": "inv_0054_D_duplicate.pdf",
+   "layout": "D",
+   "variant": "duplicate",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 60.7
+  },
+  {
+   "file": "inv_0055_F_foreign.pdf",
+   "layout": "F",
+   "variant": "foreign",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "unsupported_format"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 160.0
+  },
+  {
+   "file": "inv_0056_A_clean.pdf",
+   "layout": "A",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 159.5
+  },
+  {
+   "file": "inv_0057_B_arithmetic_error.pdf",
+   "layout": "B",
+   "variant": "arithmetic_error",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 158.8
+  },
+  {
+   "file": "inv_0058_C_duplicate.pdf",
+   "layout": "C",
+   "variant": "duplicate",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "duplicate_suspected"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 60.3
+  },
+  {
+   "file": "inv_0059_D_over_threshold.pdf",
+   "layout": "D",
+   "variant": "over_threshold",
+   "expected_outcome": "awaiting_approval",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 158.2
+  },
+  {
+   "file": "inv_0060_E_clean.pdf",
+   "layout": "E",
+   "variant": "clean",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 157.7
+  },
+  {
+   "file": "inv_0061_A_scanned.pdf",
+   "layout": "A",
+   "variant": "scanned",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "no_text_layer"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.5
+  },
+  {
+   "file": "inv_0062_B_scanned.pdf",
+   "layout": "B",
+   "variant": "scanned",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "no_text_layer"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.5
+  },
+  {
+   "file": "inv_0063_C_noisy.pdf",
+   "layout": "C",
+   "variant": "noisy",
+   "expected_outcome": "done",
+   "holdout": false,
+   "state": "done",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 156.4
+  },
+  {
+   "file": "inv_0064_D_gst_mismatch.pdf",
+   "layout": "D",
+   "variant": "gst_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 155.8
+  },
+  {
+   "file": "inv_0065_E_noisy.pdf",
+   "layout": "E",
+   "variant": "noisy",
+   "expected_outcome": "done",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": true,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 155.4
+  },
+  {
+   "file": "inv_0066_A_bank_mismatch.pdf",
+   "layout": "A",
+   "variant": "bank_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "bank_mismatch"
+   ],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 215.0
+  },
+  {
+   "file": "inv_0067_B_po_mismatch.pdf",
+   "layout": "B",
+   "variant": "po_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "po_mismatch"
+   ],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 214.6
+  },
+  {
+   "file": "inv_0068_C_gst_mismatch.pdf",
+   "layout": "C",
+   "variant": "gst_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 213.8
+  },
+  {
+   "file": "inv_0069_D_scanned.pdf",
+   "layout": "D",
+   "variant": "scanned",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "no_text_layer"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 0.4
+  },
+  {
+   "file": "inv_0070_E_bank_mismatch.pdf",
+   "layout": "E",
+   "variant": "bank_mismatch",
+   "expected_outcome": "needs_review",
+   "holdout": true,
+   "state": "needs_review",
+   "reasons": [
+    "rules_incomplete"
+   ],
+   "correct": false,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "none",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 212.8
+  },
+  {
+   "file": "inv_0071_A_inactive_supplier.pdf",
+   "layout": "A",
+   "variant": "inactive_supplier",
+   "expected_outcome": "needs_review",
+   "holdout": false,
+   "state": "needs_review",
+   "reasons": [
+    "bank_mismatch",
+    "supplier_not_allowed"
+   ],
+   "correct": true,
+   "fields": null,
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 212.5
+  },
+  {
+   "file": "inv_0072_B_over_threshold.pdf",
+   "layout": "B",
+   "variant": "over_threshold",
+   "expected_outcome": "awaiting_approval",
+   "holdout": false,
+   "state": "awaiting_approval",
+   "reasons": [],
+   "correct": true,
+   "fields": {
+    "supplier_id": true,
+    "invoice_number": true,
+    "invoice_date": true,
+    "due_date": true,
+    "currency": true,
+    "subtotal": true,
+    "tax": true,
+    "total": true,
+    "has_po": true,
+    "lines": true
+   },
+   "false_draft": false,
+   "unnecessary_review": false,
+   "by": "rules",
+   "tokens": 0,
+   "model_calls": 0,
+   "model_ms": 0,
+   "seconds": 212.1
+  }
+ ]
+}

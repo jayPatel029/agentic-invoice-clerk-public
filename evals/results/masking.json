@@ -1,0 +1,934 @@
+{
+  "date": "2026-12-02",
+  "india_dev": {
+    "seed": 21,
+    "documents": 300,
+    "values": 2050,
+    "recall": {
+      "ADDRESS": [
+        330,
+        330
+      ],
+      "BANK_ACCT": [
+        220,
+        220
+      ],
+      "BANK_CODE": [
+        152,
+        152
+      ],
+      "EMAIL": [
+        119,
+        119
+      ],
+      "PERSON": [
+        506,
+        506
+      ],
+      "PHONE": [
+        320,
+        320
+      ],
+      "TAX_ID": [
+        298,
+        298
+      ],
+      "UPI": [
+        105,
+        105
+      ]
+    },
+    "by_format": {
+      "acct_ac_no": [
+        32,
+        32
+      ],
+      "acct_bank_ac": [
+        31,
+        31
+      ],
+      "acct_current": [
+        39,
+        39
+      ],
+      "acct_number": [
+        38,
+        38
+      ],
+      "acct_spaced": [
+        39,
+        39
+      ],
+      "acct_unlabelled": [
+        41,
+        41
+      ],
+      "addr_floor": [
+        32,
+        32
+      ],
+      "addr_labelled": [
+        42,
+        42
+      ],
+      "addr_near": [
+        40,
+        40
+      ],
+      "addr_plot": [
+        40,
+        40
+      ],
+      "addr_po_box": [
+        35,
+        35
+      ],
+      "addr_regd_office": [
+        24,
+        24
+      ],
+      "addr_road_state": [
+        41,
+        41
+      ],
+      "addr_ship_to": [
+        38,
+        38
+      ],
+      "addr_unlabelled": [
+        38,
+        38
+      ],
+      "cin": [
+        34,
+        34
+      ],
+      "email_dash": [
+        42,
+        42
+      ],
+      "email_labelled": [
+        42,
+        42
+      ],
+      "email_upper": [
+        35,
+        35
+      ],
+      "gstin_gst_no": [
+        31,
+        31
+      ],
+      "gstin_labelled": [
+        28,
+        28
+      ],
+      "gstin_sentence": [
+        37,
+        37
+      ],
+      "gstin_uin": [
+        27,
+        27
+      ],
+      "ifsc_branch": [
+        38,
+        38
+      ],
+      "ifsc_dash": [
+        39,
+        39
+      ],
+      "ifsc_labelled": [
+        49,
+        49
+      ],
+      "landline_intl": [
+        51,
+        51
+      ],
+      "landline_spaced": [
+        46,
+        46
+      ],
+      "landline_std": [
+        34,
+        34
+      ],
+      "micr": [
+        26,
+        26
+      ],
+      "mobile_intl": [
+        35,
+        35
+      ],
+      "mobile_intl_dash": [
+        48,
+        48
+      ],
+      "mobile_plain": [
+        26,
+        26
+      ],
+      "mobile_spaced": [
+        48,
+        48
+      ],
+      "mobile_unlabelled": [
+        32,
+        32
+      ],
+      "pan_company": [
+        32,
+        32
+      ],
+      "pan_firm": [
+        44,
+        44
+      ],
+      "pan_person": [
+        29,
+        29
+      ],
+      "person_above_signatory": [
+        28,
+        28
+      ],
+      "person_attn": [
+        35,
+        35
+      ],
+      "person_caps": [
+        42,
+        42
+      ],
+      "person_contact": [
+        23,
+        23
+      ],
+      "person_dear_ms": [
+        28,
+        28
+      ],
+      "person_dear_shri": [
+        37,
+        37
+      ],
+      "person_initial": [
+        32,
+        32
+      ],
+      "person_kind_attention": [
+        35,
+        35
+      ],
+      "person_prepared": [
+        25,
+        25
+      ],
+      "person_proprietor": [
+        43,
+        43
+      ],
+      "person_regards": [
+        33,
+        33
+      ],
+      "person_signatory": [
+        38,
+        38
+      ],
+      "person_titled_mr": [
+        47,
+        47
+      ],
+      "person_titled_smt": [
+        26,
+        26
+      ],
+      "person_unlabelled": [
+        34,
+        34
+      ],
+      "tan": [
+        36,
+        36
+      ],
+      "upi_labelled": [
+        29,
+        29
+      ],
+      "upi_sentence": [
+        36,
+        36
+      ],
+      "upi_vpa": [
+        40,
+        40
+      ]
+    },
+    "partial": {},
+    "over_masked_spans": {},
+    "documents_blocked_by_outbound_scan": 0,
+    "missed_and_not_blocked": {
+      "ADDRESS": 0,
+      "BANK_ACCT": 0,
+      "BANK_CODE": 0,
+      "EMAIL": 0,
+      "PERSON": 0,
+      "PHONE": 0,
+      "TAX_ID": 0,
+      "UPI": 0
+    },
+    "miss_examples": {}
+  },
+  "india_holdout": {
+    "seed": 31,
+    "documents": 200,
+    "values": 1548,
+    "recall": {
+      "ADDRESS": [
+        141,
+        225
+      ],
+      "BANK_ACCT": [
+        112,
+        125
+      ],
+      "BANK_CODE": [
+        157,
+        157
+      ],
+      "EMAIL": [
+        100,
+        100
+      ],
+      "PERSON": [
+        150,
+        375
+      ],
+      "PHONE": [
+        156,
+        225
+      ],
+      "TAX_ID": [
+        250,
+        266
+      ],
+      "UPI": [
+        75,
+        75
+      ]
+    },
+    "by_format": {
+      "acct_grouped_hyphen": [
+        12,
+        25
+      ],
+      "acct_grouped_irregular": [
+        25,
+        25
+      ],
+      "acct_grouped_space": [
+        27,
+        27
+      ],
+      "acct_plain_10": [
+        5,
+        5
+      ],
+      "acct_plain_11": [
+        4,
+        4
+      ],
+      "acct_plain_13": [
+        9,
+        9
+      ],
+      "acct_plain_14": [
+        7,
+        7
+      ],
+      "acct_plain_15": [
+        8,
+        8
+      ],
+      "acct_plain_16": [
+        4,
+        4
+      ],
+      "acct_plain_17": [
+        4,
+        4
+      ],
+      "acct_plain_18": [
+        2,
+        2
+      ],
+      "acct_plain_9": [
+        5,
+        5
+      ],
+      "addr_house_road": [
+        31,
+        31
+      ],
+      "addr_house_road_table": [
+        1,
+        1
+      ],
+      "addr_industrial_district": [
+        22,
+        22
+      ],
+      "addr_industrial_district_table": [
+        4,
+        4
+      ],
+      "addr_multiline_landmark": [
+        0,
+        19
+      ],
+      "addr_multiline_landmark_table": [
+        1,
+        1
+      ],
+      "addr_multiline_shop_behind": [
+        0,
+        24
+      ],
+      "addr_multiline_shop_behind_table": [
+        0,
+        5
+      ],
+      "addr_multiline_wing_pincode": [
+        0,
+        17
+      ],
+      "addr_multiline_wing_pincode_table": [
+        1,
+        1
+      ],
+      "addr_pin_label": [
+        4,
+        19
+      ],
+      "addr_pin_label_table": [
+        0,
+        4
+      ],
+      "addr_pin_spaced": [
+        32,
+        32
+      ],
+      "addr_pin_spaced_table": [
+        4,
+        4
+      ],
+      "addr_singleline_flat": [
+        15,
+        15
+      ],
+      "addr_singleline_flat_table": [
+        4,
+        4
+      ],
+      "addr_village_post_taluka": [
+        21,
+        21
+      ],
+      "addr_village_post_taluka_table": [
+        1,
+        1
+      ],
+      "cin": [
+        25,
+        25
+      ],
+      "email_person_digits": [
+        32,
+        32
+      ],
+      "email_person_dotted": [
+        35,
+        35
+      ],
+      "email_role": [
+        33,
+        33
+      ],
+      "gstin_valid": [
+        125,
+        125
+      ],
+      "ifsc": [
+        125,
+        125
+      ],
+      "micr": [
+        21,
+        21
+      ],
+      "pan_type_A": [
+        12,
+        12
+      ],
+      "pan_type_B": [
+        8,
+        8
+      ],
+      "pan_type_C": [
+        8,
+        8
+      ],
+      "pan_type_F": [
+        9,
+        9
+      ],
+      "pan_type_G": [
+        3,
+        3
+      ],
+      "pan_type_H": [
+        6,
+        6
+      ],
+      "pan_type_J": [
+        13,
+        13
+      ],
+      "pan_type_L": [
+        12,
+        12
+      ],
+      "pan_type_P": [
+        1,
+        1
+      ],
+      "pan_type_T": [
+        3,
+        3
+      ],
+      "person_allcaps": [
+        2,
+        8
+      ],
+      "person_allcaps_dr": [
+        8,
+        9
+      ],
+      "person_allcaps_initials": [
+        0,
+        12
+      ],
+      "person_allcaps_initials_dr": [
+        0,
+        3
+      ],
+      "person_allcaps_initials_mr": [
+        0,
+        5
+      ],
+      "person_allcaps_initials_ms": [
+        0,
+        6
+      ],
+      "person_allcaps_initials_shri": [
+        0,
+        1
+      ],
+      "person_allcaps_initials_smt": [
+        0,
+        5
+      ],
+      "person_allcaps_mr": [
+        12,
+        14
+      ],
+      "person_allcaps_ms": [
+        9,
+        9
+      ],
+      "person_allcaps_shri": [
+        7,
+        7
+      ],
+      "person_allcaps_smt": [
+        4,
+        4
+      ],
+      "person_initial_first": [
+        0,
+        10
+      ],
+      "person_initial_first_dr": [
+        0,
+        6
+      ],
+      "person_initial_first_mr": [
+        0,
+        5
+      ],
+      "person_initial_first_ms": [
+        0,
+        6
+      ],
+      "person_initial_first_shri": [
+        0,
+        3
+      ],
+      "person_initial_first_smt": [
+        0,
+        4
+      ],
+      "person_initial_last": [
+        0,
+        7
+      ],
+      "person_initial_last_dr": [
+        0,
+        8
+      ],
+      "person_initial_last_mr": [
+        0,
+        4
+      ],
+      "person_initial_last_ms": [
+        0,
+        4
+      ],
+      "person_initial_last_shri": [
+        0,
+        12
+      ],
+      "person_initial_last_smt": [
+        0,
+        4
+      ],
+      "person_initials_compact": [
+        0,
+        12
+      ],
+      "person_initials_compact_dr": [
+        0,
+        6
+      ],
+      "person_initials_compact_mr": [
+        0,
+        5
+      ],
+      "person_initials_compact_ms": [
+        0,
+        4
+      ],
+      "person_initials_compact_shri": [
+        0,
+        4
+      ],
+      "person_initials_compact_smt": [
+        0,
+        5
+      ],
+      "person_initials_two": [
+        0,
+        11
+      ],
+      "person_initials_two_dr": [
+        0,
+        4
+      ],
+      "person_initials_two_mr": [
+        0,
+        6
+      ],
+      "person_initials_two_ms": [
+        0,
+        4
+      ],
+      "person_initials_two_shri": [
+        0,
+        4
+      ],
+      "person_initials_two_smt": [
+        0,
+        7
+      ],
+      "person_single_name": [
+        1,
+        6
+      ],
+      "person_single_name_dr": [
+        5,
+        5
+      ],
+      "person_single_name_mr": [
+        5,
+        5
+      ],
+      "person_single_name_ms": [
+        6,
+        6
+      ],
+      "person_single_name_shri": [
+        5,
+        5
+      ],
+      "person_single_name_smt": [
+        6,
+        6
+      ],
+      "person_surname_first": [
+        0,
+        9
+      ],
+      "person_surname_first_dr": [
+        0,
+        3
+      ],
+      "person_surname_first_mr": [
+        0,
+        3
+      ],
+      "person_surname_first_ms": [
+        0,
+        5
+      ],
+      "person_surname_first_shri": [
+        0,
+        4
+      ],
+      "person_surname_first_smt": [
+        0,
+        2
+      ],
+      "person_three_part": [
+        7,
+        11
+      ],
+      "person_three_part_dr": [
+        5,
+        5
+      ],
+      "person_three_part_mr": [
+        4,
+        4
+      ],
+      "person_three_part_ms": [
+        10,
+        10
+      ],
+      "person_three_part_shri": [
+        5,
+        6
+      ],
+      "person_three_part_smt": [
+        3,
+        3
+      ],
+      "person_two_part": [
+        4,
+        7
+      ],
+      "person_two_part_dr": [
+        8,
+        8
+      ],
+      "person_two_part_mr": [
+        9,
+        9
+      ],
+      "person_two_part_ms": [
+        12,
+        12
+      ],
+      "person_two_part_shri": [
+        4,
+        4
+      ],
+      "person_two_part_smt": [
+        9,
+        9
+      ],
+      "phone_mobile_hyphen_5_5": [
+        5,
+        24
+      ],
+      "phone_mobile_plus91_compact": [
+        24,
+        24
+      ],
+      "phone_mobile_plus91_hyphen": [
+        19,
+        19
+      ],
+      "phone_mobile_plus91_space": [
+        17,
+        17
+      ],
+      "phone_mobile_zero_prefix": [
+        23,
+        23
+      ],
+      "phone_std_hyphen": [
+        1,
+        20
+      ],
+      "phone_std_parens": [
+        9,
+        28
+      ],
+      "phone_std_space": [
+        25,
+        25
+      ],
+      "phone_tollfree_hyphen": [
+        6,
+        18
+      ],
+      "phone_tollfree_space": [
+        27,
+        27
+      ],
+      "swift_11": [
+        3,
+        3
+      ],
+      "swift_8": [
+        8,
+        8
+      ],
+      "tan": [
+        25,
+        25
+      ],
+      "udyam": [
+        0,
+        16
+      ],
+      "upi_mobile": [
+        26,
+        26
+      ],
+      "upi_name": [
+        23,
+        23
+      ],
+      "upi_name_digits": [
+        26,
+        26
+      ]
+    },
+    "partial": {
+      "person_initial_last_dr": 8,
+      "addr_pin_label": 1,
+      "person_allcaps": 4,
+      "person_surname_first_dr": 3,
+      "person_initial_last_shri": 12,
+      "person_surname_first_smt": 2,
+      "person_surname_first_ms": 5,
+      "addr_multiline_wing_pincode": 7,
+      "addr_multiline_shop_behind_table": 5,
+      "addr_multiline_landmark": 19,
+      "person_three_part_shri": 1,
+      "person_initials_two_ms": 1,
+      "person_surname_first_mr": 3,
+      "addr_multiline_shop_behind": 11,
+      "person_initial_last": 3,
+      "person_allcaps_mr": 2,
+      "person_surname_first_shri": 4,
+      "addr_pin_label_table": 1,
+      "person_initial_last_ms": 4,
+      "person_initial_last_mr": 4,
+      "person_allcaps_dr": 1,
+      "person_initial_last_smt": 4,
+      "person_surname_first": 3
+    },
+    "over_masked_spans": {
+      "BANK_ACCT": 25
+    },
+    "documents_blocked_by_outbound_scan": 18,
+    "missed_and_not_blocked": {
+      "ADDRESS": 78,
+      "BANK_ACCT": 13,
+      "BANK_CODE": 0,
+      "EMAIL": 0,
+      "PERSON": 200,
+      "PHONE": 49,
+      "TAX_ID": 15,
+      "UPI": 0
+    },
+    "miss_examples": {
+      "acct_grouped_hyphen": "2568-8295-9340-62",
+      "addr_multiline_landmark": "Plot No. 3, Zoo Road\nNear City Hospital, Opp. City Hospital\nGuwahati, Assam - 781 227",
+      "addr_multiline_shop_behind": "Shop No. 26, Ground Floor, Krishna Heights,\nBehind Railway Station, Vijay Nagar,\nIndore 452776, Madhya Pradesh",
+      "addr_multiline_shop_behind_table": "Shop No. 4, Ground Floor, Jai Hind Chambers,, Behind Old Post Office, Behala,, Kolkata 700368, West Bengal",
+      "addr_multiline_wing_pincode": "Green Meadows Society, B Wing, Flat 609,\nSadar, Nagpur, Maharashtra\nPIN Code 440918",
+      "addr_pin_label": "31/3, Vaishali Nagar, Jaipur, Jaipur, Rajasthan, PIN: 302902",
+      "addr_pin_label_table": "20/7, Gandhipuram, Coimbatore, Coimbatore, Tamil Nadu, PIN: 641356",
+      "over:BANK_ACCT": "905376204506387",
+      "person_allcaps": "LAKSHMI KUMARI REDDY",
+      "person_allcaps_dr": "DEEPA KUMARI SHAH",
+      "person_allcaps_initials": "T B BANERJEE",
+      "person_allcaps_initials_dr": "B X KULKARNI",
+      "person_allcaps_initials_mr": "Z S SHARMA",
+      "person_allcaps_initials_ms": "A J RAO",
+      "person_allcaps_initials_shri": "Q W MISHRA",
+      "person_allcaps_initials_smt": "X U HAZARIKA",
+      "person_allcaps_mr": "ANIL DEVI D'SOUZA",
+      "person_initial_first": "K. Harpreet",
+      "person_initial_first_dr": "K. Pooja",
+      "person_initial_first_mr": "F. Arun",
+      "person_initial_first_ms": "Q. Ayesha",
+      "person_initial_first_shri": "D. Shreya",
+      "person_initial_first_smt": "Q. Rashmi",
+      "person_initial_last": "Lakshmi I.",
+      "person_initial_last_dr": "Rajendra K.",
+      "person_initial_last_mr": "Nandini D.",
+      "person_initial_last_ms": "Priya J.",
+      "person_initial_last_shri": "Nandini K.",
+      "person_initial_last_smt": "Deepa L.",
+      "person_initials_compact": "I.D. Pillai",
+      "person_initials_compact_dr": "W.U. Bora",
+      "person_initials_compact_mr": "W.K. Rao",
+      "person_initials_compact_ms": "K.Y. Fernandes",
+      "person_initials_compact_shri": "P.R. Khan",
+      "person_initials_compact_smt": "Y.A. Das",
+      "person_initials_two": "C. Q. Rao",
+      "person_initials_two_dr": "F. G. Hazarika",
+      "person_initials_two_mr": "C. X. Mehta",
+      "person_initials_two_ms": "F. C. Kurian",
+      "person_initials_two_shri": "M. B. Chaudhary",
+      "person_initials_two_smt": "W. A. Gill",
+      "person_single_name": "Debashis",
+      "person_surname_first": "Nair, Kuldeep",
+      "person_surname_first_dr": "Kapoor, Vikram",
+      "person_surname_first_mr": "Patel, Prakash",
+      "person_surname_first_ms": "Pandey, Prakash",
+      "person_surname_first_shri": "Nair, Jignesh",
+      "person_surname_first_smt": "Thakur, Kavita",
+      "person_three_part": "Pooja Faisal Reddy",
+      "person_three_part_shri": "Ayesha Kumari Hegde",
+      "person_two_part": "Biswajit Chatterjee",
+      "phone_mobile_hyphen_5_5": "63276-12350",
+      "phone_std_hyphen": "079-31290238",
+      "phone_std_parens": "(033) 2317 5096",
+      "phone_tollfree_hyphen": "1800-886-7200",
+      "udyam": "UDYAM-WB-21-4532691"
+    }
+  },
+  "corpus": {
+    "invoices": 92,
+    "values": 644,
+    "leaked": {
+      "E/contact": [
+        17,
+        17
+      ]
+    },
+    "protected": [
+      627,
+      644
+    ]
+  }
+}
